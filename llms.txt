@@ -1,6 +1,6 @@
 # Zaid Jarrar
 
-> Mobile and web developer who ships complete products, end to end. Final-year B.Sc. Informatik student at German-Jordanian University (exchange semester at HTW Saarland), graduating May 2027. Currently interning at Mercedes-Benz AG (Digitalisierung Powertrain), where he owns the link between an Android drone app and ROS 2. Open to full-time roles from May/June 2027.
+> Software engineer (mobile and AI) who ships complete products, end to end. Final-year B.Sc. Informatik student at German-Jordanian University (exchange semester at HTW Saarland), graduating March 2027. Currently interning at Mercedes-Benz AG (Digitalisierung Powertrain), where he owns the link between an Android drone app and ROS 2. Open to full-time roles from April 2027.
 
 This site is Zaid's portfolio: who he is, featured projects, education, experience and contact. Live demos of each project are in The Lab at lab.zaidj.tech.
 
