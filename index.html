@@ -47,6 +47,7 @@
         <meta name="twitter:image" content="https://www.zaidj.tech/assets/preview.jpg" />
         <link rel="stylesheet" href="styles.css" />
         <link rel="stylesheet" href="showcase.css" />
+        <link rel="stylesheet" href="arcade.css" />
     </head>
     <body>
         <div class="background-shape shape-a" aria-hidden="true"></div>
@@ -296,6 +297,58 @@
                 </ul>
             </section>
 
+            <section id="arcade" class="content-section reveal">
+                <div class="section-heading">
+                    <p class="eyebrow" data-de="Kurze Pause">Quick Break</p>
+                    <h2 data-de="Landest du schneller als ich?">Can you land it faster than me?</h2>
+                    <p class="arcade-lead" data-de="Ein kleines Browserspiel. Lande die Drohne auf der Plattform, bevor ich es tue.">A small browser game. Land the drone on the pad before I do.</p>
+                </div>
+                <div class="arcade-card" id="arcade-card">
+                    <div class="arcade-stage">
+                        <div class="arcade-still" id="arcade-still">
+                            <svg class="arcade-scene" viewBox="0 0 480 560" aria-hidden="true" focusable="false">
+                                <rect class="arcade-ground" x="0" y="520" width="480" height="40" />
+                                <rect class="arcade-pad" x="174" y="506" width="132" height="14" />
+                                <rect class="arcade-pad-stripe" x="186" y="511" width="108" height="3" />
+                                <rect class="arcade-post" x="238" y="502" width="4" height="4" />
+                                <rect x="213" y="451" width="54" height="54" fill="#ffffff" />
+                                <rect x="216" y="454" width="48" height="48" fill="#000000" />
+                                <path fill="#ffffff" d="M224 462h8v8h-8zM232 462h8v8h-8zM248 470h8v8h-8zM224 478h8v8h-8zM240 478h8v8h-8zM232 486h8v8h-8zM248 486h8v8h-8z" />
+                                <g transform="translate(100 80)">
+                                    <path class="arcade-frame" d="M-26-2H26M-10 4L-14 11M10 4L14 11M-26-2V-8M26-2V-8" />
+                                    <rect class="arcade-body" x="-15" y="-7" width="30" height="13" rx="6" />
+                                    <ellipse class="arcade-blur" cx="-26" cy="-9" rx="15" ry="3.5" />
+                                    <ellipse class="arcade-blur" cx="26" cy="-9" rx="15" ry="3.5" />
+                                    <path class="arcade-blade" d="M-35-9H-17M17-9H35" />
+                                </g>
+                            </svg>
+                            <div class="arcade-panel arcade-intro">
+                                <h3 class="arcade-title" id="arcade-title">Land the drone</h3>
+                                <button type="button" class="btn btn-primary" id="arcade-play">Play</button>
+                                <p class="arcade-error" id="arcade-error" role="alert" hidden></p>
+                                <p class="arcade-hint" id="arcade-hint">Arrow keys or WASD. On a phone, hold the left or right side.</p>
+                            </div>
+                        </div>
+                        <div class="arcade-game" id="arcade-game" hidden>
+                            <canvas class="arcade-world" id="arcade-world" role="img" tabindex="-1"></canvas>
+                            <div class="arcade-timer" id="arcade-timer" hidden>
+                                <span id="arcade-clock"></span>
+                                <span class="arcade-target" id="arcade-target"></span>
+                            </div>
+                            <div class="arcade-panel arcade-end" id="arcade-panel" hidden>
+                                <canvas class="arcade-face" id="arcade-face" aria-hidden="true"></canvas>
+                                <p class="arcade-message" id="arcade-message"></p>
+                                <div class="arcade-actions">
+                                    <button type="button" class="btn btn-primary" id="arcade-action"></button>
+                                    <a class="btn btn-primary" id="arcade-contact" href="#contact" hidden></a>
+                                </div>
+                            </div>
+                            <p class="arcade-sr-only" id="arcade-announce" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="contact" class="content-section contact reveal">
                 <div class="section-heading">
                     <p class="eyebrow" data-de="Kontakt">Hire Me</p>
@@ -343,5 +396,6 @@
         <script src="showcase-art.js"></script>
         <script src="showcase.js"></script>
         <script src="script.js"></script>
+        <script src="arcade.js"></script>
     </body>
 </html>

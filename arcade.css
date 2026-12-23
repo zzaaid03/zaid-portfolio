@@ -1,0 +1,168 @@
+/* The arcade section. Colors and radius come from the variables in styles.css. */
+
+#arcade [hidden] {
+  display: none !important;
+}
+
+#arcade .arcade-lead {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+#arcade .arcade-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Same shape before and after loading, so nothing jumps. */
+#arcade .arcade-stage {
+  position: relative;
+  aspect-ratio: 480 / 560;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#arcade .arcade-still,
+#arcade .arcade-game,
+#arcade .arcade-scene,
+#arcade .arcade-world {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#arcade .arcade-ground { fill: var(--line); }
+#arcade .arcade-pad { fill: var(--accent); }
+#arcade .arcade-pad-stripe { fill: var(--on-accent); }
+#arcade .arcade-post { fill: var(--muted); }
+#arcade .arcade-body { fill: var(--ink); }
+#arcade .arcade-blur { fill: var(--ink); opacity: 0.3; }
+#arcade .arcade-frame { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+#arcade .arcade-blade { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+
+#arcade .arcade-world {
+  touch-action: auto;
+}
+
+#arcade .arcade-world.arcade-racing {
+  touch-action: none;
+}
+
+#arcade .arcade-world:focus {
+  outline: none;
+}
+
+#arcade .arcade-timer {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  padding: 0 8px 2px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+#arcade .arcade-target {
+  font-size: 12px;
+}
+
+/* Panels sit in the upper part, so the pad stays visible below. */
+#arcade .arcade-panel {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* The start panel sits lower, so the drone stays visible above it. */
+#arcade .arcade-intro {
+  top: 25%;
+}
+
+#arcade .arcade-panel h3,
+#arcade .arcade-panel p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+#arcade .arcade-title { font-size: 26px; }
+#arcade .arcade-message { font-size: 17px; }
+#arcade .arcade-hint { color: var(--muted); font-size: 13px; }
+#arcade .arcade-error { font-size: 15px; font-weight: 600; }
+
+#arcade .arcade-face {
+  width: min(200px, 56%);
+  aspect-ratio: 200 / 170;
+  margin-top: -8px;    /* the canvas has empty space above the face */
+  flex: none;
+}
+
+#arcade .arcade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#arcade .btn {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#arcade .btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+#arcade .arcade-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* On phones the buttons wrap, so a smaller face keeps the panel above the pad. */
+@media (max-width: 420px) {
+  #arcade .arcade-face {
+    width: min(140px, 44%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #arcade .btn {
+    transition: none;
+  }
+}
