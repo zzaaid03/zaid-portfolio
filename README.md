@@ -21,5 +21,7 @@ Open `index.html` in a browser.
 ## Files
 
 - `index.html`, `styles.css`, `script.js`: the page
-- `projects.js`, `showcase.js`, `showcase-art.js`, `showcase.css`: the project showcase
+- `theme.js`: light and dark mode, loaded before first paint
+- `projects.js`, `showcase.js`, `showcase.css`: the scroll-driven project scene
+- `lab.js`: the jars in the lab section
 - `arcade.js`, `arcade.css`, `game/`: the drone game

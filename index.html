@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,113 +45,218 @@
         <meta name="twitter:title" content="Zaid Jarrar | Software Engineer (Mobile and AI)" />
         <meta name="twitter:description" content="Zaid Jarrar builds mobile and web products with Kotlin, Jetpack Compose, Flutter, React, and Next.js. Currently interning at Mercedes-Benz AG, open to full-time roles from April 2027." />
         <meta name="twitter:image" content="https://www.zaidj.tech/assets/preview.jpg" />
+        <script src="theme.js"></script>
         <link rel="stylesheet" href="styles.css" />
         <link rel="stylesheet" href="showcase.css" />
         <link rel="stylesheet" href="arcade.css" />
     </head>
     <body>
-        <div class="background-shape shape-a" aria-hidden="true"></div>
-        <div class="background-shape shape-b" aria-hidden="true"></div>
+        <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+            <symbol id="drone" viewBox="-75 -26 150 50">
+                <path class="drone-frame" d="M-44 -8H44M-16 6L-22 18M16 6L22 18M-44 -8V-17M44 -8V-17M-68 -19H-20M20 -19H68" />
+                <rect class="drone-body" x="-25" y="-14" width="50" height="24" rx="11" />
+                <circle class="drone-lens" cy="-2" r="6" />
+                <circle class="drone-eye" cy="-2" r="3" />
+            </symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" /></symbol>
+            <symbol id="i-work" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2" /></symbol>
+            <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19.5A1 1 0 005.5 21h13a1 1 0 001-1.5L14 9V3M7.5 15h9" /></symbol>
+            <symbol id="i-game" viewBox="0 0 24 24"><path d="M3 7h6M15 7h6M6 7v3h12V7M9 10v4h6v-4M4 20h16M12 14v3" /></symbol>
+            <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></symbol>
+            <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19h9a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h9M6 17v4M18 3v4" /></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a7 7 0 009 9 9 9 0 11-9-9z" /></symbol>
+        </svg>
+        <a class="skip-link" href="#main" data-de="Zum Inhalt springen">Skip to content</a>
 
         <header class="site-header">
             <a class="brand" href="#home" aria-label="Go to home" data-de-attr-aria-label="Zur Startseite">ZJ</a>
-            <button
-                class="lang-toggle"
-                type="button"
-                aria-label="Auf Deutsch umschalten"
-            ></button>
-            <button
-                class="menu-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="site-nav"
-                data-de="Menü"
-            >
-                Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Primary" data-de-attr-aria-label="Hauptnavigation">
-                <a href="#about" data-de="Über mich">About</a>
-                <a href="#projects" data-de="Projekte">Projects</a>
-                <a href="#experience" data-de="Erfahrung">Experience</a>
-                <a href="#contact" data-de="Kontakt">Hire Me</a>
-            </nav>
+            <div class="header-actions">
+                <a class="btn btn-ghost" href="assets/zaid-jarrar-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV" data-de-attr-aria-label="CV: Lebenslauf herunterladen">CV</a>
+                <button class="round-btn lang-toggle" type="button" aria-label="Auf Deutsch umschalten"></button>
+                <button class="round-btn theme-toggle" type="button" aria-label="Dark mode" data-de-attr-aria-label="Dunkelmodus" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon" /></svg></button>
+            </div>
         </header>
 
-        <main>
-            <section id="home" class="showcase reveal">
-                <div class="showcase-card">
-                    <div class="showcase-header">
-                        <img
-                            class="showcase-avatar"
-                            src="assets/avatar.jpg"
-                            width="56"
-                            height="56"
-                            alt="Portrait of Zaid Jarrar"
-                            data-de-attr-alt="Porträt von Zaid Jarrar"
-                            decoding="async"
-                        />
-                        <div class="showcase-header-text">
-                            <h1 data-de="Hallo, ich bin Zaid Jarrar.">Hi, I'm Zaid Jarrar.</h1>
-                            <p class="showcase-tagline" data-de="Softwareentwickler (Mobile und KI), derzeit im Praktikum bei der Mercedes-Benz AG.">
-                                Software engineer (mobile and AI), currently interning at Mercedes-Benz AG.
-                            </p>
-                        </div>
-                    </div>
+        <main id="main">
+            <section id="home" class="hero">
+                <div class="hero-text">
+                    <h1>Zaid<br />Jarrar</h1>
+                    <p class="hero-open" data-de="Offen für Festanstellung ab April 2027">Open to full-time roles from April 2027</p>
+                    <p class="hero-role" data-de="Softwareentwickler (Mobile und KI), derzeit im Praktikum bei der Mercedes-Benz AG.">Software engineer (mobile and AI), currently interning at Mercedes-Benz AG.</p>
                     <div class="cta-row">
-                        <a
-                            class="btn btn-ghost"
-                            href="assets/zaid-jarrar-cv.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-de="Lebenslauf herunterladen"
-                            >Download CV</a
-                        >
+                        <a class="btn btn-primary" href="#projects" data-de="Projekte ansehen">See my work</a>
                         <a class="btn btn-ghost" href="#contact" data-de="Kontakt aufnehmen">Get in touch</a>
                     </div>
+                </div>
+                <div class="carrier">
+                    <svg class="carrier-drone" viewBox="0 0 260 104" aria-hidden="true" focusable="false">
+                        <path class="cable" d="M112 48L62 104M148 48L198 104" />
+                        <use href="#drone" x="25" y="0" width="210" height="70" />
+                    </svg>
+                    <img src="assets/preview.jpg" width="800" height="800" alt="Portrait of Zaid Jarrar" data-de-attr-alt="Porträt von Zaid Jarrar" decoding="async" />
+                </div>
+            </section>
 
-                    <div id="projects" class="showcase-project">
-                        <div class="showcase-word" id="sc-word" aria-hidden="true"></div>
+            <nav class="cards reveal" aria-label="Highlights" data-de-attr-aria-label="Highlights">
+                    <a class="card card-wide" href="#projects">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
+                        <strong data-de="Life OS">Life OS</strong>
+                        <span data-de="Scroll und sieh zu, wie aus einer E-Mail eine Aufgabe wird">Scroll and watch an email become a task</span>
+                    </a>
+                    <a class="card" href="#experience">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route" /></svg>
+                        <strong data-de="Flugroute">Flight path</strong>
+                        <span data-de="Von Amman nach Stuttgart">Amman to Stuttgart</span>
+                    </a>
+                    <a class="card" href="#lab">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab" /></svg>
+                        <strong data-de="Das Lab">The Lab</strong>
+                        <span data-de="Fünf Projekte zum Entdecken">Five builds to explore</span>
+                    </a>
+                    <a class="card card-wide" href="#arcade">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-game" /></svg>
+                        <strong data-de="Lande die Drohne">Land the drone</strong>
+                        <span data-de="Schaffst du es schneller als ich?">Can you do it faster than me?</span>
+                    </a>
+            </nav>
 
-                        <div class="showcase-project-text">
-                            <p class="showcase-status" id="sc-status"></p>
-                            <h2 class="showcase-name" id="sc-name" aria-live="polite"></h2>
-                            <p class="showcase-pitch" id="sc-pitch"></p>
-                            <p class="showcase-desc" id="sc-desc"></p>
-                            <p class="showcase-hard" id="sc-hard"></p>
-                            <div class="cta-row showcase-links">
-                                <a class="btn btn-primary" id="sc-link-lab" target="_blank" rel="noopener noreferrer"></a>
-                                <a class="btn btn-ghost" id="sc-link-live" target="_blank" rel="noopener noreferrer" hidden></a>
-                                <a class="btn btn-ghost" id="sc-link-github" target="_blank" rel="noopener noreferrer"></a>
+            <section id="projects" class="work" aria-labelledby="sc-name">
+                <div class="work-track" id="sc-track">
+                    <div class="work-stage" id="sc-stage">
+                        <div class="work-text">
+                            <div class="tabs" id="sc-tabs" role="group"></div>
+                            <div aria-live="polite">
+                                <p class="eyebrow" id="sc-status"></p>
+                                <h2 id="sc-name"></h2>
+                                <p class="work-pitch" id="sc-pitch"></p>
                             </div>
                         </div>
-
-                        <div class="showcase-art-wrap" id="sc-art"></div>
-
-                        <div class="showcase-side">
-                            <p class="showcase-side-label" id="sc-chips-label"></p>
-                            <ul class="showcase-chips" id="sc-chips" aria-labelledby="sc-chips-label"></ul>
-                            <div class="showcase-switcher">
-                                <div class="showcase-swatches" role="radiogroup" id="sc-swatches"></div>
-                                <div class="showcase-nav-buttons">
-                                    <button type="button" class="showcase-nav-btn" id="sc-prev">
-                                        <span aria-hidden="true">&#8249;</span>
-                                    </button>
-                                    <button type="button" class="showcase-nav-btn" id="sc-next">
-                                        <span aria-hidden="true">&#8250;</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="cta-row">
-                        <a class="btn showcase-lab-link" href="https://lab.zaidj.tech/" data-de="Zum kompletten Lab">See the full lab</a>
+                        <svg class="scene" viewBox="0 0 360 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                            <rect class="phone" x="76" y="92" width="208" height="420" rx="30" />
+                            <rect class="phone-screen" x="85" y="101" width="190" height="400" rx="22" />
+                            <text class="s-title" id="sn-head" x="100" y="131"></text>
+                            <g id="sn-in">
+                                <rect class="s-row" x="98" y="143" width="164" height="60" rx="11" />
+                                <rect class="s-mark" id="sn-mark" x="106" y="175" width="0" height="20" rx="3" />
+                                <text class="s-small" id="sn-in1" x="110" y="165"></text>
+                                <text class="s-strong" id="sn-in2" x="110" y="190"></text>
+                            </g>
+                            <path class="s-arrow" id="sn-arrow" d="M180 210V228M173 221L180 228L187 221" />
+                            <g id="sn-out">
+                                <rect class="s-task" x="98" y="236" width="164" height="66" rx="11" />
+                                <circle class="s-dot" cx="116" cy="258" r="9" />
+                                <path class="s-check" d="M112 258l3 3 6-6" />
+                                <text class="s-on" id="sn-out1" x="132" y="263"></text>
+                                <text class="s-on s-light" id="sn-out2" x="110" y="289"></text>
+                            </g>
+                            <g id="sn-parcel">
+                                <rect class="parcel" x="-26" width="52" height="34" rx="4" />
+                                <path class="parcel" id="sn-parcel-art" d="" />
+                            </g>
+                            <g id="sn-drone"><use href="#drone" x="-75" y="-26" width="150" height="50" /></g>
+                        </svg>
                     </div>
                 </div>
-
+                <div class="panel work-details">
+                    <p id="sc-desc"></p>
+                    <p class="work-hard" id="sc-hard"></p>
+                    <ul class="chip-list" id="sc-chips"></ul>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" id="sc-link-lab" target="_blank" rel="noopener noreferrer"></a>
+                        <a class="btn btn-ghost" id="sc-link-live" target="_blank" rel="noopener noreferrer" hidden></a>
+                        <a class="btn btn-ghost" id="sc-link-github" target="_blank" rel="noopener noreferrer"></a>
+                    </div>
+                </div>
                 <noscript>
-                    <p class="showcase-noscript">See my projects at <a href="https://lab.zaidj.tech/">lab.zaidj.tech</a>.</p>
+                    <p>See my projects at <a href="https://lab.zaidj.tech/">lab.zaidj.tech</a>.</p>
                 </noscript>
+            </section>
+
+            <section id="experience" class="content-section reveal">
+                <div class="section-heading">
+                    <p class="eyebrow" data-de="Erfahrung und Ausbildung">Experience and Education</p>
+                    <h2 data-de="Meine Flugroute">My flight path</h2>
+                </div>
+                <ol class="route" id="route">
+                    <li class="route-drone" aria-hidden="true"><svg id="route-drone" focusable="false"><use href="#drone" width="60" height="20" /></svg></li>
+                    <li class="stop">
+                        <p class="stop-meta" data-de="Amman, 2021 - März 2027 (voraussichtlich)">Amman, 2021 - March 2027 (expected)</p>
+                        <h3>B.Sc. Informatik · German-Jordanian University</h3>
+                        <p data-de="Schwerpunkte unter anderem Mobile Computing, KI und Algorithmen. Austauschsemester an der HTW Saarland von März bis September 2026.">
+                            Focus areas include mobile computing, AI, and
+                            algorithms. Exchange semester at HTW Saarland from
+                            March to September 2026.
+                        </p>
+                    </li>
+                    <li class="stop">
+                        <p class="stop-meta" data-de="Sommer 2022, 2023, 2024 · Amman, Jordanien">Summers 2022, 2023, 2024 · Amman, Jordan</p>
+                        <h3 data-de="Praktikant Softwareentwicklung · GCESoft">Software Development Intern · GCESoft</h3>
+                        <p data-de="Android-Features und Produktions-Fixes für Van-Sales- und Kassen-Apps ausgeliefert, die täglich auf robusten Handhelds laufen. Barcode-Scanner-Workflows gebaut und getestet, die die Apps mit dem ERP-Backend verbinden, und Fehler im laufenden Betrieb analysiert. ERP-Datenbereinigung mit Python automatisiert, was die manuelle Vorbereitung verkürzt hat. Kundensupport auf Arabisch und Englisch.">
+                            Shipped Android features and production fixes for
+                            Van Sales and POS apps used daily on rugged
+                            handhelds. Built and tested barcode-scanner
+                            workflows connecting the apps to the ERP backend,
+                            and diagnosed faults in live operation. Automated
+                            ERP data cleanup with Python, cutting manual prep
+                            time. Client support in Arabic and English.
+                        </p>
+                    </li>
+                    <li class="stop">
+                        <p class="stop-meta" data-de="März - September 2026 · Saarbrücken">March - September 2026 · Saarbrücken</p>
+                        <h3 data-de="Austauschsemester · HTW Saarland">Exchange semester · HTW Saarland</h3>
+                    </li>
+                    <li class="stop">
+                        <p class="stop-meta">November 2026 - April 2027 · Stuttgart</p>
+                        <h3 data-de="Praktikant Softwareentwicklung · Mercedes-Benz AG, Digitalisierung Powertrain">Software Engineering Intern · Mercedes-Benz AG, Digitalisierung Powertrain</h3>
+                        <p data-de="Ich verantworte die Brücke zwischen ROS 2 und einer Android-App für die drohnengestützte Inspektion von Lagerhallen.">I own the ROS 2 to Android bridge in an app for drone-assisted indoor warehouse inspection.</p>
+                        <details>
+                            <summary data-de="Mehr Details">More detail</summary>
+                            <p data-de="DroneControlApp: eine Android-App für die drohnengestützte Inspektion von Lagerhallen. Eine DJI-Drohne wird über ROS 2 und AprilTags lokalisiert, die App zeigt dem Operator Telemetrie und Positionsdaten. Ich verantworte die Brücke zwischen ROS 2 und Android: Ich habe rosbridge (WebSocket/JSON) als Transport gewählt, die ROS-2-Schnittstelle mit dem Lokalisierungsteam definiert und den Kotlin-Client gebaut, mit automatischem Reconnect, exponentiellem Backoff und einer 0,5-Sekunden-Regel, die &quot;Unavailable&quot; statt veralteter Werte zeigt. Mit einem ROS-2-Mock-Publisher in Python konnte die App-Arbeit starten, bevor der echte Lokalisierungsknoten existierte. Die ganze Kette ist auf einem echten Android-Gerät verifiziert.">
+                            DroneControlApp: an Android app for drone-assisted
+                            indoor warehouse inspection. A DJI drone is
+                            localized via ROS 2 and AprilTags, and the app shows
+                            telemetry and localization data to the operator. I
+                            own the ROS 2 to Android bridge: I chose rosbridge
+                            (WebSocket/JSON) as the transport, defined the ROS 2
+                            interface with the localization team and built the
+                            Kotlin client, with auto-reconnect, exponential
+                            backoff and a 0.5 s staleness rule that shows
+                            "Unavailable" instead of stale values. A ROS 2 mock
+                            publisher in Python let app work start before the
+                            real localization node existed. The full chain is
+                            verified on a physical Android device.
+                        </p>
+                            <p data-de="Außerdem habe ich DJIs Onboard-Datenverbindung (MSDK/PSDK) für das Zielsystem aus Matrice 4E und Manifold 3 recherchiert, einen fehlgeschlagenen Test auf Client-Isolation im Firmen-WLAN zurückgeführt, eine Android-Toolchain ohne Adminrechte hinter einem TLS-Proxy aufgesetzt und die parallele Arbeit meiner Teamkollegen auf GitHub Enterprise zusammengeführt.">
+                            I also researched DJI's onboard data link
+                            (MSDK/PSDK) for the target Matrice 4E and Manifold 3
+                            setup, traced a failing test to client isolation on
+                            the corporate Wi-Fi, set up an Android toolchain
+                            without admin rights behind a TLS-inspecting proxy,
+                            and merged my teammates' parallel work on GitHub
+                            Enterprise.
+                        </p>
+                        </details>
+                    </li>
+                    <li class="stop">
+                        <p class="stop-meta" data-de="Nächster Halt, April 2027">Next stop, April 2027</p>
+                        <h3 data-de="Dein Team?">Your team?</h3>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="lab" class="lab reveal">
+                <h2 data-de="Das Lab">The Lab</h2>
+                <p class="lab-lead" data-de="Eine Werkbank, keine Galerie. Such dir ein Glas aus.">A workbench, not a gallery. Pick a jar.</p>
+                <div class="jars" id="jars" role="group" aria-label="Lab projects" data-de-attr-aria-label="Lab-Projekte"></div>
+                <div class="lab-panel" id="lab-panel" aria-live="polite" hidden>
+                    <p class="lab-status" id="lab-status"></p>
+                    <h3 id="lab-name"></h3>
+                    <p id="lab-text"></p>
+                </div>
+                <div class="cta-row">
+                    <a class="btn btn-lab" id="lab-open" target="_blank" rel="noopener noreferrer" hidden></a>
+                    <a class="btn btn-lab-ghost" href="https://lab.zaidj.tech/" data-de="Zum kompletten Lab">See the full lab</a>
+                </div>
             </section>
 
             <section id="about" class="content-section reveal">
@@ -193,69 +298,6 @@
                             tasks and keep what proves value. Same mindset for
                             shipping: prototype fast, test with users, cut what
                             doesn't earn its place.
-                        </p>
-                    </article>
-                </div>
-            </section>
-
-            <section id="experience" class="content-section reveal">
-                <div class="section-heading">
-                    <p class="eyebrow" data-de="Erfahrung und Ausbildung">Experience and Education</p>
-                    <h2 data-de="Praktische Arbeit in Mobile, Robotik und ERP">Hands-on mobile, robotics and ERP work</h2>
-                </div>
-                <div class="timeline">
-                    <article class="timeline-item">
-                        <h3 data-de="Praktikant Softwareentwicklung · Mercedes-Benz AG, Digitalisierung Powertrain">Software Engineering Intern · Mercedes-Benz AG, Digitalisierung Powertrain</h3>
-                        <p class="timeline-meta" data-de="November 2026 - April 2027 · Stuttgart">
-                            November 2026 - April 2027 · Stuttgart
-                        </p>
-                        <p data-de="DroneControlApp: eine Android-App für die drohnengestützte Inspektion von Lagerhallen. Eine DJI-Drohne wird über ROS 2 und AprilTags lokalisiert, die App zeigt dem Operator Telemetrie und Positionsdaten. Ich verantworte die Brücke zwischen ROS 2 und Android: Ich habe rosbridge (WebSocket/JSON) als Transport gewählt, die ROS-2-Schnittstelle mit dem Lokalisierungsteam definiert und den Kotlin-Client gebaut, mit automatischem Reconnect, exponentiellem Backoff und einer 0,5-Sekunden-Regel, die &quot;Unavailable&quot; statt veralteter Werte zeigt. Mit einem ROS-2-Mock-Publisher in Python konnte die App-Arbeit starten, bevor der echte Lokalisierungsknoten existierte. Die ganze Kette ist auf einem echten Android-Gerät verifiziert.">
-                            DroneControlApp: an Android app for drone-assisted
-                            indoor warehouse inspection. A DJI drone is
-                            localized via ROS 2 and AprilTags, and the app shows
-                            telemetry and localization data to the operator. I
-                            own the ROS 2 to Android bridge: I chose rosbridge
-                            (WebSocket/JSON) as the transport, defined the ROS 2
-                            interface with the localization team and built the
-                            Kotlin client, with auto-reconnect, exponential
-                            backoff and a 0.5 s staleness rule that shows
-                            "Unavailable" instead of stale values. A ROS 2 mock
-                            publisher in Python let app work start before the
-                            real localization node existed. The full chain is
-                            verified on a physical Android device.
-                        </p>
-                        <p data-de="Außerdem habe ich DJIs Onboard-Datenverbindung (MSDK/PSDK) für das Zielsystem aus Matrice 4E und Manifold 3 recherchiert, einen fehlgeschlagenen Test auf Client-Isolation im Firmen-WLAN zurückgeführt, eine Android-Toolchain ohne Adminrechte hinter einem TLS-Proxy aufgesetzt und die parallele Arbeit meiner Teamkollegen auf GitHub Enterprise zusammengeführt.">
-                            I also researched DJI's onboard data link
-                            (MSDK/PSDK) for the target Matrice 4E and Manifold 3
-                            setup, traced a failing test to client isolation on
-                            the corporate Wi-Fi, set up an Android toolchain
-                            without admin rights behind a TLS-inspecting proxy,
-                            and merged my teammates' parallel work on GitHub
-                            Enterprise.
-                        </p>
-                    </article>
-                    <article class="timeline-item">
-                        <h3 data-de="Praktikant Softwareentwicklung · GCESoft">Software Development Intern · GCESoft</h3>
-                        <p class="timeline-meta" data-de="Sommer 2022, 2023, 2024 · Amman, Jordanien">
-                            Summers 2022, 2023, 2024 · Amman, Jordan
-                        </p>
-                        <p data-de="Android-Features und Produktions-Fixes für Van-Sales- und Kassen-Apps ausgeliefert, die täglich auf robusten Handhelds laufen. Barcode-Scanner-Workflows gebaut und getestet, die die Apps mit dem ERP-Backend verbinden, und Fehler im laufenden Betrieb analysiert. ERP-Datenbereinigung mit Python automatisiert, was die manuelle Vorbereitung verkürzt hat. Kundensupport auf Arabisch und Englisch.">
-                            Shipped Android features and production fixes for
-                            Van Sales and POS apps used daily on rugged
-                            handhelds. Built and tested barcode-scanner
-                            workflows connecting the apps to the ERP backend,
-                            and diagnosed faults in live operation. Automated
-                            ERP data cleanup with Python, cutting manual prep
-                            time. Client support in Arabic and English.
-                        </p>
-                    </article>
-                    <article class="timeline-item">
-                        <h3>B.Sc. Informatik · German-Jordanian University</h3>
-                        <p class="timeline-meta" data-de="2021 - März 2027 (voraussichtlich)">2021 - March 2027 (expected)</p>
-                        <p data-de="Schwerpunkte unter anderem Mobile Computing, KI und Algorithmen. Austauschsemester an der HTW Saarland von März bis September 2026.">
-                            Focus areas include mobile computing, AI, and
-                            algorithms. Exchange semester at HTW Saarland from
-                            March to September 2026.
                         </p>
                     </article>
                 </div>
@@ -392,10 +434,18 @@
             </p>
         </footer>
 
+        <nav class="dock" aria-label="Primary" data-de-attr-aria-label="Hauptnavigation">
+            <a href="#home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home" /></svg><span data-de="Start">Home</span></a>
+            <a href="#projects"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work" /></svg><span data-de="Projekte">Work</span></a>
+            <a href="#lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab" /></svg><span data-de="Lab">Lab</span></a>
+            <a href="#arcade"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-game" /></svg><span data-de="Spiel">Game</span></a>
+            <a href="#contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg><span data-de="Kontakt">Contact</span></a>
+        </nav>
+
         <script src="projects.js"></script>
-        <script src="showcase-art.js"></script>
-        <script src="showcase.js"></script>
         <script src="script.js"></script>
+        <script src="showcase.js"></script>
+        <script src="lab.js"></script>
         <script src="arcade.js"></script>
     </body>
 </html>

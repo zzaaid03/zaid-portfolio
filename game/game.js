@@ -67,7 +67,6 @@ var ArcadeGame = (function () {
   var announceEl = byId('announce');
 
   var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   var colors = {};
   var mode = 'ready';        // 'ready' (not started), 'race' or 'end'
@@ -187,7 +186,8 @@ var ArcadeGame = (function () {
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     window.addEventListener('resize', function () { draw(); });
-    darkQuery.addEventListener('change', function () { readColors(); draw(); });
+    new MutationObserver(function () { readColors(); draw(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     reducedQuery.addEventListener('change', function () { draw(); });
   }
 

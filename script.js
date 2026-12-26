@@ -107,22 +107,20 @@ if (langToggle) {
   });
 }
 
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".site-nav");
-const navLinks = document.querySelectorAll(".site-nav a");
+const themeToggle = document.querySelector(".theme-toggle");
 
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+if (themeToggle) {
+  const syncTheme = () =>
+    themeToggle.setAttribute(
+      "aria-pressed",
+      String(document.documentElement.dataset.theme === "dark")
+    );
+  themeToggle.addEventListener("click", () => window.toggleTheme());
+  new MutationObserver(syncTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
   });
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+  syncTheme();
 }
 
 const revealElements = document.querySelectorAll(".reveal");
@@ -137,7 +135,7 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.08 }
   );
 
   revealElements.forEach((el) => observer.observe(el));
@@ -149,3 +147,41 @@ const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = String(new Date().getFullYear());
 }
+
+/* Dock highlight and the drone that follows the experience route. */
+const dockLinks = [...document.querySelectorAll(".dock a")];
+const dockTargets = dockLinks.map((link) => document.querySelector(link.getAttribute("href")));
+const route = document.getElementById("route");
+const routeDrone = document.getElementById("route-drone");
+let scrollQueued = false;
+
+function onScrollFrame() {
+  scrollQueued = false;
+  const line = window.innerHeight * 0.45;
+  let active = 0;
+  dockTargets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= line) active = i;
+  });
+  const page = document.documentElement;
+  if (window.innerHeight + window.scrollY >= page.scrollHeight - 4) active = dockLinks.length - 1;
+  dockLinks.forEach((link, i) => {
+    if (i === active) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+
+  if (route && routeDrone) {
+    const box = route.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.5 - box.top) / box.height));
+    routeDrone.style.transform = `translateY(${(progress * (box.height - 24)).toFixed(1)}px)`;
+  }
+}
+
+function queueScrollFrame() {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(onScrollFrame);
+}
+
+window.addEventListener("scroll", queueScrollFrame, { passive: true });
+window.addEventListener("resize", queueScrollFrame);
+onScrollFrame();

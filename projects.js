@@ -1,5 +1,4 @@
 /** @typedef {{ en: string, de: string }} LocalText */
-/** @typedef {{ bg: string, surface: string, ink: string, muted: string, accent: string, onAccent: string }} Palette */
 /**
  * @typedef {Object} FeaturedProject
  * @property {'life-os'|'laz-store'|'brewit'} id
@@ -9,7 +8,7 @@
  * @property {LocalText} description  1-2 short sentences
  * @property {LocalText} hard         one line, the hard part
  * @property {string[]} stack
- * @property {{ light: Palette, dark: Palette }} theme
+ * @property {{ parcel: 'envelope'|'photo'|'beans', en: string[], de: string[] }} scene  phone texts: title, input label, input, result label, result
  * @property {{ github: string, lab: string, live?: string }} links  live = the real app, if public
  */
 
@@ -32,9 +31,10 @@ window.FEATURED_PROJECTS = [
       de: 'Das Schwierigste war die E-Mail selbst: das richtige Modell finden und dann Randfälle jagen, bis jede eingehende Nachricht, egal wie chaotisch, zur richtigen Aufgabe wird, ohne dass das Modell etwas erfindet.',
     },
     stack: ['Flutter', 'Riverpod', 'Supabase', 'OpenAI', 'Gmail API'],
-    theme: {
-      light: { bg: '#f2f0fb', surface: '#faf9fe', ink: '#221a4d', muted: '#4b3f85', accent: '#5b3fd6', onAccent: '#ffffff' },
-      dark: { bg: '#160f30', surface: '#1e1747', ink: '#e9e5fb', muted: '#c2b8f0', accent: '#8a72f0', onAccent: '#160f30' },
+    scene: {
+      parcel: 'envelope',
+      en: ['Today', 'New email', 'Interview Tuesday', 'New task', 'Prepare interview'],
+      de: ['Heute', 'Neue E-Mail', 'Gespräch Dienstag', 'Neue Aufgabe', 'Vorbereiten'],
     },
     links: {
       github: 'https://github.com/zzaaid03/life-os',
@@ -59,9 +59,10 @@ window.FEATURED_PROJECTS = [
       de: 'Das Schwierigste war, die App sicher und stabil zu halten: Im Lasttest lief sie mit 170 gleichzeitigen Nutzern auf dem kostenlosen Firebase-Tarif.',
     },
     stack: ['Kotlin', 'Jetpack Compose', 'Firebase', 'TypeScript', 'AI'],
-    theme: {
-      light: { bg: '#fbeeee', surface: '#fff8f8', ink: '#4a1414', muted: '#7d2a2a', accent: '#c62828', onAccent: '#ffffff' },
-      dark: { bg: '#2c0f0f', surface: '#3a1414', ink: '#fbe4e4', muted: '#f0b6b6', accent: '#e36b6b', onAccent: '#2c0f0f' },
+    scene: {
+      parcel: 'photo',
+      en: ['Find a part', 'Your photo', 'Unknown part', 'Identified', 'Request this part'],
+      de: ['Teil finden', 'Dein Foto', 'Unbekanntes Teil', 'Erkannt', 'Teil anfragen'],
     },
     links: {
       github: 'https://github.com/zzaaid03/laz-store',
@@ -85,9 +86,10 @@ window.FEATURED_PROJECTS = [
       de: 'Das Schwierigste ist, einen Geschmack in Zahlen zu übersetzen. Aus „weniger bitter“ müssen Mahlgrad, Wassertemperatur und Verhältnis werden, die ich wirklich begründen kann.',
     },
     stack: ['React', 'TypeScript'],
-    theme: {
-      light: { bg: '#f7eee0', surface: '#fdf9f2', ink: '#4a2f10', muted: '#7a5322', accent: '#9c5f1a', onAccent: '#ffffff' },
-      dark: { bg: '#2a1a08', surface: '#38240d', ink: '#f5e6cf', muted: '#e0be8c', accent: '#e0902f', onAccent: '#2a1a08' },
+    scene: {
+      parcel: 'beans',
+      en: ['Brew', 'Your taste', 'Less bitter', 'Recipe ready', 'Timed pours'],
+      de: ['Brühen', 'Dein Geschmack', 'Weniger bitter', 'Rezept fertig', 'Zeitplan'],
     },
     links: {
       github: 'https://github.com/zzaaid03/Brewit',

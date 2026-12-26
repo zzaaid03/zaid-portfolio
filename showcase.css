@@ -1,767 +1,152 @@
-/* Decorative CSS-drawn device illustrations for project showcase cards. */
+/* The project scene. The stage pins while .work-track scrolls past, and showcase.js
+   turns the scroll position into the drone delivery. */
 
-.device {
-  --_bg: var(--sc-bg, #e9e9ee);
-  --_surface: var(--sc-surface, #ffffff);
-  --_ink: var(--sc-ink, #1a1a1f);
-  --_muted: var(--sc-muted, #8a8a93);
-  --_accent: var(--sc-accent, #3d5afe);
-  --_on-accent: var(--sc-on-accent, #ffffff);
-
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  background: var(--_bg);
-  filter: drop-shadow(0 0.6em 1.4em rgba(0, 0, 0, 0.25));
+.work {
+  margin-top: 40px;
 }
 
-.device * {
-  box-sizing: border-box;
+.work-track {
+  height: 280vh;
 }
 
-/* ---------- phone frame ---------- */
-
-.device--phone {
-  aspect-ratio: 9 / 19;
-  border-radius: 12%/6%;
-  padding: 4% 3%;
-  border: 1px solid color-mix(in srgb, var(--_ink) 15%, transparent);
-}
-
-.device--phone .device__notch {
-  width: 28%;
-  height: 3%;
-  margin: 0 auto 3%;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 55%, transparent);
-}
-
-.device--phone .device__screen {
-  width: 100%;
-  height: 91%;
-  border-radius: 9%/4%;
-  background: var(--_surface);
-  overflow: hidden;
+.work-stage {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
-  padding: 6%;
-  gap: 5%;
-}
-
-/* ---------- browser frame ---------- */
-
-.device--browser {
-  aspect-ratio: 4 / 3;
-  border-radius: 4%;
-  border: 1px solid color-mix(in srgb, var(--_ink) 15%, transparent);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.device--browser .device__chrome {
-  flex: 0 0 auto;
-  height: 10%;
-  min-height: 1.6em;
-  background: color-mix(in srgb, var(--_ink) 6%, var(--_surface));
-  display: flex;
-  align-items: center;
-  gap: 4%;
-  padding: 0 4%;
-  border-bottom: 1px solid color-mix(in srgb, var(--_ink) 10%, transparent);
-}
-
-.device--browser .device__dot {
-  width: 6%;
-  aspect-ratio: 1;
-  max-width: 0.7em;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--_ink) 25%, transparent);
-}
-
-.device--browser .device__bar {
-  flex: 1;
-  height: 45%;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 8%, transparent);
-}
-
-.device--browser .device__screen {
-  flex: 1;
-  background: var(--_surface);
-  padding: 6%;
-  display: flex;
-  flex-direction: column;
-  gap: 6%;
+  height: 100vh;
+  height: 100svh;
+  /* The phone runs down behind the dock, so its cut edge never shows. */
+  padding: 20px 0 40px;
   overflow: hidden;
 }
 
-/* ---------- life-os: inbox turning into a task ---------- */
-
-.art--life-os .device__row {
-  display: flex;
-  align-items: center;
-  gap: 8%;
-  padding: 6% 5%;
-  border-radius: 0.5em;
-  background: color-mix(in srgb, var(--_ink) 4%, transparent);
-}
-
-.art--life-os .device__row-dot {
-  width: 12%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--_ink) 20%, transparent);
-  flex: 0 0 auto;
-}
-
-.art--life-os .device__row-lines {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 18%;
-}
-
-.art--life-os .device__row-line {
-  height: 14%;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 18%, transparent);
-}
-
-.art--life-os .device__row-line--short {
-  width: 55%;
-}
-
-.art--life-os .device__row--active {
-  background: color-mix(in srgb, var(--_accent) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--_accent) 40%, transparent);
-}
-
-.art--life-os .device__row--active .device__row-dot {
-  background: var(--_accent);
-}
-
-.art--life-os .device__arrow {
-  align-self: center;
-  text-align: center;
-  color: var(--_muted);
-  font-size: 0.75em;
-  line-height: 1;
-}
-
-.art--life-os .device__task {
-  display: flex;
-  align-items: center;
-  gap: 8%;
-  padding: 7% 5%;
-  border-radius: 0.6em;
-  background: var(--_surface);
-  border: 1px solid color-mix(in srgb, var(--_accent) 35%, transparent);
-}
-
-.art--life-os .device__check {
-  flex: 0 0 auto;
-  width: 16%;
-  aspect-ratio: 1;
-  border-radius: 30%;
-  background: var(--_accent);
-  color: var(--_on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85em;
-  line-height: 1;
-}
-
-.art--life-os .device__task-lines {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 18%;
-}
-
-.art--life-os .device__task-line {
-  height: 14%;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 22%, transparent);
-}
-
-.art--life-os .device__task-line--short {
-  width: 40%;
-  background: var(--_accent);
-}
-
-/* ---------- laz-store: camera viewfinder identifying a part ---------- */
-
-.art--laz-store .device__viewfinder {
-  position: relative;
-  flex: 1;
-  border-radius: 0.5em;
-  background: color-mix(in srgb, var(--_ink) 82%, var(--_surface));
-  overflow: hidden;
-}
-
-.art--laz-store .device__corner {
-  position: absolute;
-  width: 16%;
-  height: 16%;
-  border: 0.18em solid var(--_accent);
-}
-
-.art--laz-store .device__corner--tl {
-  top: 8%;
-  left: 8%;
-  border-right: none;
-  border-bottom: none;
-  border-top-left-radius: 0.3em;
-}
-
-.art--laz-store .device__corner--tr {
-  top: 8%;
-  right: 8%;
-  border-left: none;
-  border-bottom: none;
-  border-top-right-radius: 0.3em;
-}
-
-.art--laz-store .device__corner--bl {
-  bottom: 8%;
-  left: 8%;
-  border-right: none;
-  border-top: none;
-  border-bottom-left-radius: 0.3em;
-}
-
-.art--laz-store .device__corner--br {
-  bottom: 8%;
-  right: 8%;
-  border-left: none;
-  border-top: none;
-  border-bottom-right-radius: 0.3em;
-}
-
-.art--laz-store .device__part {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 46%;
-  height: 34%;
-  background: color-mix(in srgb, var(--_surface) 55%, transparent);
-  clip-path: polygon(15% 0%, 85% 0%, 100% 35%, 100% 100%, 0% 100%, 0% 35%);
-}
-
-.art--laz-store .device__result {
-  flex: 0 0 auto;
-  margin-top: 5%;
-  align-self: center;
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.35em 0.8em;
-  border-radius: 999px;
-  background: var(--_accent);
-  color: var(--_on-accent);
-  font-size: 0.7em;
-  line-height: 1;
-}
-
-.art--laz-store .device__result-dot {
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 50%;
-  background: var(--_on-accent);
-  flex: 0 0 auto;
-}
-
-.art--laz-store .device__result-line {
-  width: 3.2em;
-  height: 0.35em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_on-accent) 70%, transparent);
-}
-
-/* ---------- brewit: recipe card with bars and pour steps ---------- */
-
-.art--brewit .device__title {
-  flex: 0 0 auto;
-  width: 45%;
-  height: 0.7em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 25%, transparent);
-}
-
-.art--brewit .device__params {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10%;
-}
-
-.art--brewit .device__param {
-  display: flex;
-  align-items: center;
-  gap: 5%;
-}
-
-.art--brewit .device__param-label {
-  flex: 0 0 18%;
-  height: 0.5em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 16%, transparent);
-}
-
-.art--brewit .device__param-track {
-  flex: 1;
-  height: 0.55em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 8%, transparent);
-  overflow: hidden;
-}
-
-.art--brewit .device__param-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--_accent);
-}
-
-.art--brewit .device__steps {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8%;
-  justify-content: center;
-}
-
-.art--brewit .device__step {
-  display: flex;
-  align-items: center;
-  gap: 6%;
-}
-
-.art--brewit .device__step-num {
-  flex: 0 0 auto;
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--_accent) 16%, transparent);
-  color: var(--_accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.65em;
-  line-height: 1;
-}
-
-.art--brewit .device__step-line {
-  flex: 1;
-  height: 0.5em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--_ink) 14%, transparent);
-}
-
-/* ================================================================
-   Project showcase layout (mobile first, min-width queries below)
-   ================================================================ */
-
-.showcase {
-  --sc-bg: var(--scl-bg, var(--bg));
-  --sc-surface: var(--scl-surface, var(--surface));
-  --sc-ink: var(--scl-ink, var(--ink));
-  --sc-muted: var(--scl-muted, var(--muted));
-  --sc-accent: var(--scl-accent, var(--accent));
-  --sc-on-accent: var(--scl-on-accent, var(--on-accent));
-
-  position: relative;
-  clip-path: inset(0 -100vmax);
-  padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 40px) clamp(40px, 6vw, 72px);
-  background: color-mix(in srgb, var(--sc-accent) 22%, var(--sc-bg));
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--sc-accent) 22%, var(--sc-bg));
-}
-
-@media (prefers-color-scheme: dark) {
-  .showcase {
-    --sc-bg: var(--scd-bg, var(--bg));
-    --sc-surface: var(--scd-surface, var(--surface));
-    --sc-ink: var(--scd-ink, var(--ink));
-    --sc-muted: var(--scd-muted, var(--muted));
-    --sc-accent: var(--scd-accent, var(--accent));
-    --sc-on-accent: var(--scd-on-accent, var(--on-accent));
-
-    background: color-mix(in srgb, var(--sc-accent) 14%, var(--sc-bg));
-    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--sc-accent) 14%, var(--sc-bg));
-  }
-}
-
-.showcase-word {
-  --sc-word-fs: clamp(1.6rem, 17cqi, 11rem);
-  position: relative;
-  grid-column: 1;
-  grid-row: 3;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0 5%;
-  font-family: "Arial Narrow", "Roboto Condensed", sans-serif;
-  font-stretch: 75%;
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: var(--sc-word-fs);
-  line-height: 1.2;
-  color: var(--sc-ink);
-  opacity: 0.13;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  /* below 900px: cancel the row gap, then slide up so the device covers the top quarter of the word */
-  margin-top: calc(var(--sc-row-gap) * -1 - var(--sc-word-fs) * 0.3);
-}
-
-.sc-word-inner::before {
-  content: attr(data-word);
-}
-
-@media (prefers-color-scheme: dark) {
-  .showcase-word {
-    opacity: 0.17;
-  }
-}
-
-.sc-outgoing {
-  pointer-events: none;
-}
-
-.showcase-art-wrap {
-  touch-action: pan-y;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /*
-   * Transitioning the resolved properties (background-color, color, border-color,
-   * box-shadow) picks up the --sc-* custom property swap on project change without
-   * needing @property: the transition engine compares the before/after computed
-   * value of the real property, not the custom property token.
-   */
-  .showcase,
-  .showcase-card,
-  .showcase-status,
-  .showcase-desc,
-  .showcase-hard,
-  .showcase-tagline,
-  .showcase-side-label,
-  .showcase-links .btn-primary,
-  .showcase-links .btn-ghost,
-  .showcase-lab-link,
-  .showcase-chips li,
-  .showcase-nav-btn,
-  .showcase-swatch,
-  .showcase-word {
-    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-
-  .showcase-art-float.sc-loaded {
-    animation: sc-float 6s ease-in-out infinite;
-  }
-
-  @keyframes sc-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-6px);
-    }
-  }
-
-  .showcase-art-tilt.sc-tilt-settle {
-    transition: transform 0.25s ease-out;
-  }
-}
-
-.showcase-card {
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-  max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--sc-ink);
-  background: color-mix(in srgb, var(--sc-surface) 78%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--sc-ink) 12%, transparent);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(20px, 4vw, 36px);
-}
-
-.showcase-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.showcase-avatar {
-  flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid color-mix(in srgb, var(--sc-ink) 15%, transparent);
-}
-
-.showcase-header-text h1 {
-  margin-bottom: 6px;
-}
-
-.showcase-tagline {
-  margin: 0;
-  color: var(--sc-muted);
-  font-size: 1rem;
-}
-
-.showcase-noscript {
-  position: relative;
-  z-index: 1;
-  margin-top: 16px;
-  color: var(--sc-muted);
-}
-
-.showcase-project {
-  position: relative;
-  container-type: inline-size;
-  --sc-row-gap: 28px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sc-row-gap);
-  margin: clamp(28px, 4vw, 40px) 0;
-}
-
-.showcase-project-text {
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.showcase-status {
-  margin: 0;
-  font-family: "IBM Plex Mono", "Consolas", monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sc-accent);
-}
-
-.showcase-name {
-  margin: 0;
-}
-
-.showcase-pitch {
-  margin: 0;
-  font-weight: 600;
-}
-
-.showcase-desc {
-  margin: 0;
-  color: var(--sc-muted);
-}
-
-.showcase-hard {
-  margin: 0;
-  color: var(--sc-muted);
-  padding-left: 12px;
-  border-left: 2px solid var(--sc-accent);
-}
-
-.showcase-links {
-  margin-top: 6px;
-}
-
-/* .btn sets display, which would otherwise beat the hidden attribute. */
-.showcase-links [hidden] {
-  display: none;
-}
-
-.showcase-links .btn-primary {
-  background: var(--sc-accent);
-  color: var(--sc-on-accent);
-  box-shadow: 0 10px 20px color-mix(in srgb, var(--sc-accent) 35%, transparent);
-}
-
-.showcase-links .btn-ghost {
-  color: var(--sc-ink);
-  background: var(--sc-surface);
-  border-color: color-mix(in srgb, var(--sc-ink) 20%, transparent);
-}
-
-.showcase-lab-link {
-  color: var(--sc-ink);
-  background: var(--sc-surface);
-  border-color: color-mix(in srgb, var(--sc-ink) 20%, transparent);
-}
-
-.showcase-art-wrap {
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  grid-row: 2;
-  width: 100%;
-  max-width: 260px;
-  margin: 0 auto;
-}
-
-.showcase-art-wrap .device {
-  width: 100%;
-}
-
-.showcase-art-float,
-.showcase-art-tilt {
-  width: 100%;
-}
-
-.showcase-art-tilt {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.showcase-side {
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  grid-row: 4;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Shown finished, without the long scroll, for reduced motion and without JavaScript. */
+.work.is-static .work-track,
+html:not(.js) .work-track {
+  height: auto;
 }
 
-.showcase-side-label {
-  margin: 0;
-  font-family: "IBM Plex Mono", "Consolas", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sc-muted);
+.work.is-static .work-stage,
+html:not(.js) .work-stage {
+  position: static;
+  height: auto;
+  padding-bottom: 0;
 }
 
-.showcase-chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 18px;
 }
 
-.showcase-chips li {
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--sc-ink) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sc-ink) 14%, transparent);
-  color: var(--sc-ink);
-  font-family: "IBM Plex Mono", "Consolas", monospace;
-  font-size: 0.78rem;
+.tab {
+  min-height: 46px;
+  padding: 0 16px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  font: 600 1rem "Space Grotesk", sans-serif;
+  cursor: pointer;
 }
 
-.showcase-switcher {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.tab[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.work .eyebrow {
+  margin-bottom: 2px;
+}
+
+.work-pitch {
+  max-width: 34ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.scene {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.phone { fill: #171717; stroke: var(--edge); stroke-width: 2; }
+.phone-screen { fill: #ffffff; }
+.scene text { font-family: "Space Grotesk", sans-serif; font-size: 13.5px; }
+.s-title { fill: #171717; font-weight: 700; }
+.scene .s-title { font-size: 17px; }
+.s-row { fill: #f2f2f0; stroke: #767676; }
+.s-mark { fill: #d6d6d2; }
+.s-small { fill: #525252; }
+.s-strong { fill: #171717; font-weight: 700; }
+.s-arrow { fill: none; stroke: #171717; stroke-width: 3; stroke-linecap: round; }
+.s-task { fill: var(--accent); }
+.s-dot { fill: var(--on-accent); }
+.s-check { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.s-on { fill: var(--on-accent); font-weight: 700; }
+.s-light { font-weight: 500; }
+.parcel { fill: #ffffff; stroke: #171717; stroke-width: 2.5; stroke-linejoin: round; }
+
+:root[data-theme="dark"] .phone-screen { fill: #121212; }
+:root[data-theme="dark"] .s-title,
+:root[data-theme="dark"] .s-strong { fill: #f5f5f5; }
+:root[data-theme="dark"] .s-small { fill: #b8b8b8; }
+:root[data-theme="dark"] .s-row { fill: #262626; stroke: #8a8a8a; }
+:root[data-theme="dark"] .s-mark { fill: #4d4d4d; }
+:root[data-theme="dark"] .s-arrow { stroke: #f5f5f5; }
+
+.work-details {
+  display: grid;
+  gap: 16px;
+}
+
+.work-details .work-hard {
+  padding-left: 14px;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+.work-details .cta-row {
   margin-top: 4px;
 }
 
-.showcase-swatches {
-  display: flex;
-  gap: 10px;
-}
-
-.showcase-swatch {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  background: var(--swl, var(--sc-accent));
-  padding: 0;
-  cursor: pointer;
-}
-
-@media (prefers-color-scheme: dark) {
-  .showcase-swatch {
-    background: var(--swd, var(--sc-accent));
-  }
-}
-
-.showcase-swatch.is-selected {
-  border-color: var(--sc-ink);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-ink) 18%, transparent);
-}
-
-.showcase-swatch:focus-visible,
-.showcase-nav-btn:focus-visible {
-  outline: 2px solid var(--sc-accent);
-  outline-offset: 2px;
-}
-
-.showcase-nav-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.showcase-nav-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--sc-ink) 20%, transparent);
-  background: var(--sc-surface);
-  color: var(--sc-ink);
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-@media (min-width: 760px) {
-  .showcase-nav-buttons {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .showcase-project {
-    grid-template-columns: 1.15fr 0.85fr 0.85fr;
-    grid-template-rows: auto minmax(64px, auto);
-    align-items: start;
+@media (min-width: 860px) {
+  .work-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
     gap: 32px;
+    padding: 40px 0 0;
   }
 
-  .showcase-project-text {
-    grid-column: 1;
-    grid-row: 1;
+  .work.is-static .work-stage {
+    padding-bottom: 32px;
   }
 
-  .showcase-art-wrap {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    max-width: 320px;
-    margin: 0;
+  .scene {
+    height: 100%;
+    max-height: 700px;
+    align-self: end;
   }
 
-  .showcase-side {
-    grid-column: 3;
-    grid-row: 1;
+  .work-pitch {
+    font-size: 1.2rem;
   }
 
-  .showcase-word {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-top: 0;
+  .work-details {
+    padding: 32px;
   }
+}
+
+/* Short screens, such as a phone on its side: not enough room to pin. */
+@media (max-height: 520px) {
+  .work-track { height: auto; }
+  .work-stage { position: static; height: auto; }
+  .scene { height: 340px; flex: none; }
 }
