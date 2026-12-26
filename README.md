@@ -8,8 +8,8 @@ English and German, light and dark mode.
 ## Land the drone
 
 There is a small game just above the contact section. You land a drone on a pad
-and race a ghost with my face on it. The ghost is not scripted: it replays my own
-recorded runs (6.3s and 7.0s), so you are racing me.
+and race a ghost with my face on it. The ghost replays my own
+recorded runs (6.3s and 7.0s).
 
 - The physics run in fixed steps, so a recorded run replays the same way each time.
 - The game files only load after you press Play.

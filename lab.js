@@ -11,20 +11,20 @@
 
   const ITEMS = [
     { id: 'life-os', name: 'Life OS', status: 'shipped',
-      en: 'An AI that reads your inbox and keeps your job applications up to date on its own.',
-      de: 'Eine KI, die deinen Posteingang liest und deine Bewerbungen selbst aktuell hält.' },
+      en: 'Reads your inbox and keeps your job applications up to date.',
+      de: 'Liest deinen Posteingang und hält deine Bewerbungen aktuell.' },
     { id: 'uni-plan', name: 'Uni-Plan', status: 'shipped',
-      en: 'Check a semester for clashes and GPA impact before you register, not after.',
-      de: 'Prüft ein Semester auf Überschneidungen und Notenfolgen, bevor du dich einschreibst.' },
+      en: 'Checks a semester for timetable clashes and GPA impact before you register.',
+      de: 'Prüft vor der Anmeldung, ob sich Kurse überschneiden und wie sich dein Notenschnitt ändert.' },
     { id: 'laz-store', name: 'LAZ Store', status: 'shipped',
-      en: 'Tesla aftermarket parts, from a shop I actually ran to an Android app.',
-      de: 'Tesla-Zubehörteile: vom Shop, den ich wirklich geführt habe, zur Android-App.' },
+      en: 'An Android app for the Tesla aftermarket parts shop I ran in Jordan.',
+      de: 'Eine Android-App für den Shop für Tesla-Zubehörteile, den ich in Jordanien geführt habe.' },
     { id: 'brewit', name: 'Brewit', status: 'lab',
-      en: 'Tell it how you want the coffee to taste, and it works backwards to a recipe.',
-      de: 'Sag, wie der Kaffee schmecken soll, und es rechnet rückwärts zum Rezept.' },
+      en: 'Tell it how you want your coffee to taste and get a full recipe.',
+      de: 'Sag, wie dein Kaffee schmecken soll, und du bekommst ein komplettes Rezept.' },
     { id: 'wo2go', name: 'wo2go', status: 'pending',
-      en: 'Not "how do I get to Hamburg" but "I am standing here, where can I actually get to?"',
-      de: 'Nicht „Wie komme ich nach Hamburg?“, sondern „Ich stehe hier, wohin komme ich überhaupt?“' },
+      en: 'Pick a station and see everywhere you can reach without changing trains.',
+      de: 'Wähl einen Bahnhof und sieh, wohin du ohne Umsteigen kommst.' },
   ];
 
   const byId = (id) => document.getElementById(id);

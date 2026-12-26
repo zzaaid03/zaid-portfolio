@@ -23,12 +23,12 @@ window.FEATURED_PROJECTS = [
       de: 'Flutter-Life-Manager, der einen unübersichtlichen Posteingang in nachverfolgte Aufgaben verwandelt.',
     },
     description: {
-      en: 'It reads your inbox to track job applications, tasks and subscriptions, and writes a daily brief with no model in it. Lately it also cooks with you: ask for a recipe in your own words, send the ingredients to a grocery list, then follow it one step at a time with timers. Under the hood, every model call runs server-side with spend limits, every table has row-level security, and GitHub Actions runs the tests and deploys.',
-      de: 'Er verfolgt Bewerbungen, Aufgaben und Abos direkt aus deinem Posteingang und schreibt ein Tages-Briefing, das komplett ohne KI-Modell auskommt. Neu ist das Kochen: Rezept in eigenen Worten anfragen, Zutaten auf die Einkaufsliste setzen und dann Schritt für Schritt mit Timern kochen. Technisch läuft jeder Modellaufruf serverseitig mit Ausgabenlimits, jede Tabelle hat Row-Level-Security, und GitHub Actions testet und deployt.',
+      en: 'It reads your inbox to track job applications, tasks and subscriptions, and writes a daily brief with no model in it. Lately it also cooks with you: ask for a recipe in your own words, send the ingredients to a grocery list, then follow it one step at a time with timers. Every model call runs server-side with spend limits, every table has row-level security, and GitHub Actions runs the tests and deploys.',
+      de: 'Er verfolgt Bewerbungen, Aufgaben und Abos direkt aus deinem Posteingang und schreibt ein Tages-Briefing, das komplett ohne KI-Modell auskommt. Neu ist das Kochen: Rezept in eigenen Worten anfragen, Zutaten auf die Einkaufsliste setzen und dann Schritt für Schritt mit Timern kochen. Jeder Modellaufruf läuft auf dem Server mit Ausgabenlimits, jede Tabelle hat Row-Level-Security, und GitHub Actions testet und deployt.',
     },
     hard: {
-      en: 'The hard part was the email itself: picking the right model, then chasing edge cases until any message that comes in, however messy, becomes the right task without the model making one up.',
-      de: 'Das Schwierigste war die E-Mail selbst: das richtige Modell finden und dann Randfälle jagen, bis jede eingehende Nachricht, egal wie chaotisch, zur richtigen Aufgabe wird, ohne dass das Modell etwas erfindet.',
+      en: 'The hardest part was the email. I tried several models and fixed a lot of edge cases until messy messages turned into the right task, with nothing made up.',
+      de: 'Am schwierigsten waren die E-Mails. Ich habe mehrere Modelle ausprobiert und viele Sonderfälle behoben, bis auch aus chaotischen Nachrichten die richtige Aufgabe wurde, ohne dass etwas erfunden wird.',
     },
     stack: ['Flutter', 'Riverpod', 'Supabase', 'OpenAI', 'Gmail API'],
     scene: {
@@ -47,8 +47,8 @@ window.FEATURED_PROJECTS = [
     name: 'LAZ Store',
     status: 'shipped',
     pitch: {
-      en: 'Car parts shop I ran in Jordan, rebuilt as an Android app.',
-      de: 'Autoteile-Shop, den ich in Jordanien geführt habe, jetzt als Android-App.',
+      en: 'An Android app for the Tesla aftermarket parts shop I ran in Jordan.',
+      de: 'Eine Android-App für den Shop für Tesla-Zubehörteile, den ich in Jordanien geführt habe.',
     },
     description: {
       en: 'Bilingual Android storefront with separate interfaces for customers, employees and admins. A customer photographs a part they cannot name, the AI identifies it, and if I did not stock it, the request lands on my admin screen as a potential order for me to price and source. Inventory, cart and orders sync in real time, push notifications run on TypeScript Cloud Functions, and for the photo chat I benchmarked Claude against GPT-4 and shipped the better one.',
@@ -74,16 +74,16 @@ window.FEATURED_PROJECTS = [
     name: 'Brewit',
     status: 'in-development',
     pitch: {
-      en: 'Describe the coffee you want, and it works backwards to a recipe.',
-      de: 'Beschreib den Kaffee, den du willst, und es rechnet rückwärts zum Rezept.',
+      en: 'Tell it how you want your coffee to taste and get a full recipe.',
+      de: 'Sag, wie dein Kaffee schmecken soll, und du bekommst ein komplettes Rezept.',
     },
     description: {
-      en: 'You pick the method, roast, process and the taste you want, and it builds the full recipe with a timed pour schedule. Still in the lab: the export does not round trip yet and nothing is saved between sessions.',
+      en: 'You pick the method, roast, process and the taste you want, and it builds the full recipe with a timed pour schedule. Still in the lab: the exported file does not import correctly yet, and nothing is saved between sessions.',
       de: 'Du wählst Methode, Röstung, Aufbereitung und den Geschmack, den du willst, und es erstellt das komplette Rezept mit Zeitplan für jeden Aufguss. Noch in der Entwicklung: der Export klappt noch nicht in beide Richtungen, und zwischen Sitzungen wird nichts gespeichert.',
     },
     hard: {
-      en: 'The hard part is turning a taste into numbers. "Less bitter" has to become a grind, a water temperature and a ratio I can actually defend.',
-      de: 'Das Schwierigste ist, einen Geschmack in Zahlen zu übersetzen. Aus „weniger bitter“ müssen Mahlgrad, Wassertemperatur und Verhältnis werden, die ich wirklich begründen kann.',
+      en: 'The hard part is turning a taste into numbers. "Less bitter" has to become a grind, a water temperature and a ratio that I can explain.',
+      de: 'Das Schwierigste ist, einen Geschmack in Zahlen zu übersetzen. Aus „weniger bitter“ müssen Mahlgrad, Wassertemperatur und Verhältnis werden, die ich begründen kann.',
     },
     stack: ['React', 'TypeScript'],
     scene: {
